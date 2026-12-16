@@ -1,0 +1,30 @@
+=== KẾT QUẢ THỰC NGHIỆM HIỆU NĂNG HKDF & AEAD SESSION ===
+Hệ điều hành : Windows 11
+Vi xử lý     : AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD
+Số lần lặp   : N = 50 (sau 10 lần chạy làm nóng)
+========================================================================================
+Kịch bản     | Chỉ tiêu đo                  |  Mean (us) |    StdDev |    Median |  P95 (us)
+----------------------------------------------------------------------------------------
+Kich_Ban_A   | A_ECDH_KeyGen_us             |     18.688 |     2.425 |    18.000 |    22.900
+Kich_Ban_A   | A_ECDH_SharedSecret_us       |     49.226 |     1.144 |    48.600 |    51.200
+Kich_Ban_A   | A_HKDF_Extract_us            |      4.088 |     2.650 |     3.400 |     8.900
+Kich_Ban_A   | A_HKDF_Expand_5Keys_us       |     20.524 |     1.643 |    20.050 |    22.200
+Kich_Ban_A   | A_Full_Handshake_us          |     92.526 |     5.327 |    90.200 |   109.200
+Kich_Ban_B   | B_Expand_16B_us              |      3.538 |     0.203 |     3.500 |     3.800
+Kich_Ban_B   | B_Expand_32B_us              |      3.482 |     0.108 |     3.500 |     3.600
+Kich_Ban_B   | B_Expand_64B_us              |      4.408 |     0.085 |     4.400 |     4.500
+Kich_Ban_B   | B_Expand_256B_us             |      8.240 |     0.790 |     7.800 |     9.600
+Kich_Ban_B   | B_Expand_1024B_us            |     24.524 |     0.117 |    24.500 |    24.700
+Kich_Ban_B   | B_Expand_4096B_us            |     94.462 |    10.951 |    91.200 |   118.100
+Kich_Ban_B   | B_Expand_8160B_us            |    181.546 |     3.441 |   181.050 |   183.900
+Kich_Ban_C   | C_Payload_64B_us             |     12.882 |     0.827 |    13.050 |    13.600
+Kich_Ban_C   | C_Payload_1KB_us             |     10.418 |     1.073 |    10.200 |    11.100
+Kich_Ban_C   | C_Payload_16KB_us            |     14.982 |     0.387 |    14.900 |    15.200
+Kich_Ban_C   | C_Payload_64KB_us            |     35.694 |     0.946 |    36.050 |    36.500
+Kich_Ban_D   | D_Salt_0B_Rong_us            |      2.468 |     0.165 |     2.400 |     2.700
+Kich_Ban_D   | D_Salt_32B_Chuan_us          |      2.416 |     0.074 |     2.400 |     2.600
+Kich_Ban_D   | D_Salt_64B_KhoiHash_us       |      2.380 |     0.057 |     2.400 |     2.500
+Kich_Ban_D   | D_Salt_256B_MoRong_us        |      2.752 |     0.058 |     2.700 |     2.800
+Kich_Ban_E   | E_MultiExpand_DomainSep_us   |     20.272 |     4.219 |    19.450 |    23.200
+Kich_Ban_E   | E_SingleShot_160B_us         |      6.304 |     0.976 |     6.100 |     6.500
+Kich_Ban_E   | E_Zeroize_Memory_us          |      4.566 |     0.613 |     4.500 |     4.800
